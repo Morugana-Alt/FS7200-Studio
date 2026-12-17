@@ -1,0 +1,56 @@
+[project]
+name = "fs7200-studio"
+version = "0.1.0"
+description = "Darkroom-grade desktop film scanning workstation for Uniscan FS7200 ICE (GL845) & compatible Plustek OpticFilm scanners — featuring hardware ICE IR dust removal, IT8.7/1-1993 ICC calibration, Linear DNG RAW export, half-frame workflow, and zero-QuickScan Windows WinUSB support."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pyusb>=1.2.1",
+    "libusb-package>=1.0.26 ; sys_platform == 'win32'",
+    "PyQt6>=6.6",
+    "opencv-python-headless>=4.9",
+    "Pillow>=10.0",
+    "tifffile>=2024.2",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: Capture :: Scanners",
+]
+
+[project.urls]
+Homepage = "https://github.com/Morugana-Alt/FS7200-Studio"
+Repository = "https://github.com/Morugana-Alt/FS7200-Studio"
+Issues = "https://github.com/Morugana-Alt/FS7200-Studio/issues"
+
+[project.scripts]
+fs7200-studio = "studio.app:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "pyinstaller>=6.10",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyopticfilm", "studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

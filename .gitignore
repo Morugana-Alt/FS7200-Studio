@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+
+# Packaging & release artifacts (root-anchored)
+/build/
+/dist/
+/release/
+*.spec.bak
+
+# Local runtime data & scans (root-anchored; do not ignore src/pyopticfilm/device/data/)
+/data/
+/scans/
+/tools/
+*.icc
+*.icm
+*.lut33.npy
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

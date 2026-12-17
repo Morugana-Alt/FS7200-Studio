@@ -1,0 +1,7 @@
+numpy>=2.0
+pyusb>=1.2.1
+libusb-package>=1.0.26; sys_platform == "win32"
+PyQt6>=6.6
+opencv-python-headless>=4.9
+Pillow>=10.0
+tifffile>=2024.2

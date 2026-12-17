@@ -1,0 +1,40 @@
+# Notices & Attribution
+
+## pyopticfilm
+
+The low-level Genesys ASIC scanner driver under `src/pyopticfilm/` is derived from
+**pyopticfilm** (v1.3.12 base), originally authored by `jboneng`:
+
+  https://github.com/jboneng/pyopticfilm
+
+`pyopticfilm` is licensed under the GNU General Public License version 3 or later
+(`GPL-3.0-or-later`). Modifications in FS7200 Studio include Uniscan FS7200 ICE
+(`07b3:0c3f`, GL845) model support, dual Windows USB transport (`WinUSB` via
+PyUSB/libusb + native `usbscan.sys`), safe mid-scan GL845 cancellation, phase-locked
+dark sub-window calibration slicing, and 7200 dpi CCD stagger phase alignment.
+
+## SANE genesys
+
+Register tables, motor profiles, and scan command-set logic inside `src/pyopticfilm/`
+for OpticFilm models other than the 8200i SE are derived from the SANE `genesys`
+backend:
+
+  https://gitlab.com/sane-project/backends
+  path: backend/genesys/
+
+That code is licensed under the GNU General Public License version 2 or later
+(`GPL-2.0-or-later`), compatible with `GPL-3.0-or-later`.
+
+Primary SANE sources referenced by `pyopticfilm`:
+
+- `tables_sensor.cpp` — per-model CCD sensor / DPISET / stagger / exposure
+- `tables_devices.cpp` / `tables_gpo.cpp` / `tables_motor.cpp` — device identity, GPIO, motor
+- `gl846.cpp` — GL845 OpticFilm scan setup (8200i, 8100, 7400 v2, 7600i v2)
+- `gl843.cpp` — GL843 OpticFilm scan setup (7200i, 7300, 7400 v1, 7500i, 7600i v1)
+- `gl842.cpp` — GL842 OpticFilm scan setup (7200)
+- `low.h` / `scanner_interface_usb.cpp` — USB vendor requests and bulk framing
+
+## OpticFilm 8200i SE (GL128)
+
+The 8200i SE protocol in `src/pyopticfilm/` was reconstructed by the upstream
+`pyopticfilm` project from USB captures of the Windows / SilverFast driver.
